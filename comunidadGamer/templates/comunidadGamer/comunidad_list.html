@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunidad Gamer ADGP</title>
+</head>
+<body>
+    <div class="container">
+        <div>
+            {% if user.is_authenticated %}
+                <span>Sesión iniciada como: <strong>{{ user.username }}</strong></span>
+                <form action="{% url 'logout' %}" method="post" style="display:inline; margin-left: 10px;">
+                    {% csrf_token %}
+                    <button type="submit">Cerrar sesión</button>
+                </form>
+            {% else %}
+                <span>No has iniciado sesión</span> |
+                <a href="{% url 'login' %}">Iniciar sesión</a> |
+                <a href="{% url 'register' %}">Registrarse</a>
+            {% endif %}
+        </div>
+        <hr>
+
+        <h1>Lista de Comunidades Gamer</h1>
+
+        <form method="get" style="margin-bottom: 12px;">
+            <input type="text" name="q" placeholder="Buscar comunidad o tipo" value="{{ request.GET.q|default:'' }}">
+            <button type="submit">Buscar</button>
+            {% if request.GET.q %}
+                <a href="{% url 'comunidad_list' %}">Limpiar</a>
+            {% endif %}
+        </form>
+
+        <table border="1" cellpadding="6" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Tipo</th>
+                    <th>Fecha de Creación</th>
+                    {% if user.is_authenticated %}
+                        <th colspan="2">Opciones</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for comunidad in comunidades %}
+                    <tr>
+                        <td>{{ comunidad.nombre }}</td>
+                        <td>{{ comunidad.tipo }}</td>
+                        <td>{{ comunidad.fecha_creacion|date:"d/m/Y H:i" }}</td>
+                        {% if user.is_authenticated %}
+                            <td><a href="{% url 'editar_comunidad' comunidad.pk %}">Editar</a></td>
+                            <td><a href="{% url 'eliminar_comunidad' comunidad.pk %}">Eliminar</a></td>
+                        {% endif %}
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="{% if user.is_authenticated %}5{% else %}3{% endif %}">No hay comunidades registradas aún.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <br>
+        {% if user.is_authenticated %}
+            <a href="{% url 'crear_comunidad' %}">Registrar nueva comunidad</a> |
+        {% endif %}
+        <a href="{% url 'generar_pdf_comunidades' %}{% if request.GET.q %}?q={{ request.GET.q }}{% endif %}" target="_blank">Generar PDF</a>
+    </div>
+</body>
+</html>
