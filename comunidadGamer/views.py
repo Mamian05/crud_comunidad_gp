@@ -122,5 +122,7 @@ def register(request):
     else:
         form_adgp = RegistroForm()
     return render(request, 'registration/register.html', {'form': form_adgp})
+
+
 def index(request):
     return render(request, 'comunidadGamer/index.html')

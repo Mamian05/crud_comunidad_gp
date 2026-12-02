@@ -251,6 +251,8 @@ def register(request):
     else:
         form_adgp = RegistroForm()
     return render(request, 'registration/register.html', {'form': form_adgp})
+def index(request):
+    return render(request, 'comunidadGamer/index.html')
  
  
 ================================================================== 
@@ -379,6 +381,199 @@ Ruta: C:\Users\angel\OneDrive\Documentos\PW_DJANGO\crud_comunidadgADGP\comunidad
 </body>
 </html>
  
+ 
+================================================================== 
+Archivo: index.html 
+Ruta: C:\Users\angel\OneDrive\Documentos\PW_DJANGO\crud_comunidadgADGP\comunidadGamer\templates\comunidadGamer\index.html 
+================================================================== 
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PGA: LAS NOTICIAS DEL GAMING AL MOMENTO</title>
+        <link rel="stylesheet" href="estilos.css">
+        <link href="boxicons.min.css" rel="stylesheet">
+        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+        <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+/>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    </head>
+    <body>
+        <header>
+        
+            <div class="header-content">
+                <h1>PGA</h1>
+                <p>LAS NOTICIAS DEL GAMING AL MOMENTO</p>
+            </div>
+    
+    
+            <a href="#" class="logo"> PGA </a>
+            <div class="menu">
+                <a href="#Noticias">Noticias</a>
+                <a href="#Juegos/Demos">Juegos/Demos</a>
+                <a href="#Actualizaciones">Actualizaciones</a>
+                <a href="#Contacto" class="contacto">Contacto</a>
+ 
+            </div>
+        <div class="menu2"> 
+            <a href="#"><i class="bx bxl-instagram-alt"></i></a>
+            <a href="#"><i class="bx bxl-discord-alt"></i></a>
+               <div class="bx bx-menu" id="menu-icon"></div>
+        </div>
+        </header>
+        <section class="hero" id="Noticias">   
+            <div class="hero-text">   
+                <h1 id = "typed"> </h1>
+                <p>DESCUBRE NUEVOS TÍTULOS Y OFERTAS EN <br>TU PLATAFORMA FAVORITA</p>
+                <a href="#" class="btn">CREA TU CUENTA</a>
+            </div>
+        </section>
+
+     
+        <section class="columnas"id="Juegos/Demos">
+            <div data-aos="zoom-in-down" class="col-content">
+                <div class="row">
+                    <div class="row-img">
+                     
+                        <img src="img/img1.jpg" alt="Dying Light 2">
+                    </div>
+                    <h4>COMUNIDAD</h4>
+                </div>
+          
+                <div class="row"id="Actualizaciones">
+                    <div class="row-img">
+                        <img src="img/img3.jpg" alt="Infamous Second Son">
+                    </div>
+                    <h4>DISCORD</h4>
+                </div>
+
+                <div class="row">
+                    <div class="row-img">
+                        <img src="img/img4.png" alt="Minecraft">
+                    </div>
+                    <h4>REDES</h4>
+                </div>
+
+            </div>
+        </section>
+        <section class="ofertas">
+            <div class="ofertas-img">
+                <!-- Imagen para la sección de ofertas/setup -->
+                <img src="img/img5.png" alt="Setup Gaming">
+            </div>
+            <div class="ofertas-text">
+                <h5>Librería de Juegos</h5>
+                <h2>Conoce las ofertas</h2>
+                <p>Encuentra los mejores títulos del momento y expanda tu colección con los mejores descuentos para tu consola portátil o de sobremesa.</p>
+                <a href="#" class="btn">Explorar ahora</a>
+            </div>
+        </section>
+        <section>   <!-- Slider main container -->
+<div class="swiper">
+  <!-- Additional required wrapper -->
+  <div class="swiper-wrapper">
+    <!-- Slides -->
+    <div class="swiper-slide">
+        <article class="categoria-card">
+        <img class="cat-juegos" src="img/6.jpg" alt="Imagen de Videojuegos">
+        <div class="categoria-de-juegos"> 
+            <h3> Videojuegos</h3>
+            <p>Explora nuestra amplia selección de videojuegos para todas las plataformas. 
+                <br>Desde los últimos lanzamientos hasta clásicos atemporales, tenemos algo para cada jugador.</p>
+                <a href="#" class="btn">Ver más</a>
+
+        </div>
+        </article>
+    </div>
+
+
+    <div class="swiper-slide">
+        <article class="categoria-card">
+        <img class="cat-juegos" src="img/7.jpg" alt="Comunidad gamer con audífonos">
+        <div class="categoria-de-juegos">
+            <h3>Comunidad</h3>
+            <p>Comparte tus partidas, descubre tips y conoce a otros jugadores.
+                <br>Únete a nuestro servidor de Discord y forma parte de la conversación.</p>
+            <a href="#" class="btn">Ver más</a>
+        </div>
+        </article>
+    </div>
+
+    <div class="swiper-slide">
+        <article class="categoria-card">
+        <img class="cat-juegos" src="img/img1.jpg" alt="Próximos lanzamientos">
+        <div class="categoria-de-juegos">
+            <h3>Próximos lanzamientos</h3>
+            <p>Entérate antes que nadie de los estrenos, demos disponibles y actualizaciones.
+                <br>Todo lo que viene para tus títulos favoritos, en un solo lugar.</p>
+            <a href="#" class="btn">Ver más</a>
+        </div>
+        </article>
+    </div>
+  </div>
+  <!-- If we need pagination -->
+  <div class="swiper-pagination"></div>
+
+  <!-- If we need navigation buttons -->
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+
+  <!-- If we need scrollbar -->
+  <div class="swiper-scrollbar"></div>
+</div>
+</section>
+
+        <section class="contacto-seccion" id="Contacto">
+            <div data-aos="fade-up" class="contacto-content">
+                <div class="contacto-info">
+                    <h5>¿Hablamos?</h5>
+                    <h2>Contáctanos</h2>
+                    <p>¿Tienes una duda, una sugerencia de juego o quieres colaborar con PGA? Escríbenos y te respondemos lo antes posible.</p>
+                    <div class="contacto-redes">
+                        <a href="#" aria-label="Instagram"><i class="bx bxl-instagram-alt"></i> Instagram</a>
+                        <a href="#" aria-label="Discord"><i class="bx bxl-discord-alt"></i> Discord</a>
+                    </div>
+                </div>
+
+                <form id="form-contacto" class="contacto-form" novalidate>
+                    <label for="c-nombre">Nombre</label>
+                    <input type="text" id="c-nombre" name="nombre" placeholder="Tu nombre" required>
+
+                    <label for="c-correo">Correo electrónico</label>
+                    <input type="email" id="c-correo" name="correo" placeholder="tucorreo@ejemplo.com" required>
+
+                    <label for="c-asunto">Asunto</label>
+                    <select id="c-asunto" name="asunto" required>
+                        <option value="">Selecciona un asunto</option>
+                        <option>Sugerencia de juego</option>
+                        <option>Reportar un problema</option>
+                        <option>Colaboración</option>
+                        <option>Otro</option>
+                    </select>
+
+                    <label for="c-mensaje">Mensaje</label>
+                    <textarea id="c-mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje..." required></textarea>
+
+                    <button type="submit" class="btn">Enviar mensaje</button>
+                    <p id="contacto-estado" class="contacto-estado" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+    </body>
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+    
+    <script src="js/script.js"></script>    
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+  AOS.init();
+</script>
+</html> 
  
 ================================================================== 
 Archivo: login.html 
@@ -586,14 +781,17 @@ LOGOUT_REDIRECT_URL = 'comunidad_list'
 Archivo: urls.py 
 Ruta: C:\Users\angel\OneDrive\Documentos\PW_DJANGO\crud_comunidadgADGP\crud_comunidadgADGP\urls.py 
 ================================================================== 
+from django import views
 from django.contrib import admin
 from django.urls import path, include
-from django.views.generic import RedirectView
+from comunidadGamer import views
 
 urlpatterns = [
     path('', RedirectView.as_view(pattern_name='comunidad_list', permanent=False)),
     path('admin/', admin.site.urls),
     path('comunidades/', include('comunidadGamer.urls')),
+    path("",views.index, name="index"),
+
 ]
  
  

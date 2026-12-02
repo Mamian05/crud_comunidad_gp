@@ -23,11 +23,12 @@
             </div>
     
     
-            <a href="#" class="logo"> PGA </a>
+            <a href="{% url 'index' %}" class="logo"> PGA </a>
             <div class="menu">
                 <a href="#Noticias">Noticias</a>
                 <a href="#Juegos/Demos">Juegos/Demos</a>
                 <a href="#Actualizaciones">Actualizaciones</a>
+                <a href="{% url 'comunidad_list' %}">Comunidades</a>
                 <a href="#Contacto" class="contacto">Contacto</a>
  
             </div>
@@ -41,7 +42,7 @@
             <div class="hero-text">   
                 <h1 id = "typed"> </h1>
                 <p>DESCUBRE NUEVOS TÍTULOS Y OFERTAS EN <br>TU PLATAFORMA FAVORITA</p>
-                <a href="#" class="btn">CREA TU CUENTA</a>
+                <a href="{% url 'register' %}" class="btn">CREA TU CUENTA</a>
             </div>
         </section>
 
@@ -81,7 +82,7 @@
                 <h5>Librería de Juegos</h5>
                 <h2>Conoce las ofertas</h2>
                 <p>Encuentra los mejores títulos del momento y expanda tu colección con los mejores descuentos para tu consola portátil o de sobremesa.</p>
-                <a href="#" class="btn">Explorar ahora</a>
+                <a href="{% url 'comunidad_list' %}" class="btn">Explorar ahora</a>
             </div>
         </section>
         <section>   <!-- Slider main container -->
@@ -110,7 +111,7 @@
             <h3>Comunidad</h3>
             <p>Comparte tus partidas, descubre tips y conoce a otros jugadores.
                 <br>Únete a nuestro servidor de Discord y forma parte de la conversación.</p>
-            <a href="#" class="btn">Ver más</a>
+            <a href="{% url 'comunidad_list' %}" class="btn">Ver más</a>
         </div>
         </article>
     </div>
