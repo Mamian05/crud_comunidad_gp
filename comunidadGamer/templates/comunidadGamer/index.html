@@ -3,26 +3,19 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        {% load static %}
         <title>PGA: LAS NOTICIAS DEL GAMING AL MOMENTO</title>
-        <link rel="stylesheet" href="estilos.css">
-        <link href="boxicons.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="{% static 'estilos.css' %}">
+        <link href="{% static 'boxicons.min.css' %}" rel="stylesheet">
         <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
         <link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
-/>
-
-<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+        />
+        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     </head>
     <body>
         <header>
-        
-            <div class="header-content">
-                <h1>PGA</h1>
-                <p>LAS NOTICIAS DEL GAMING AL MOMENTO</p>
-            </div>
-    
-    
             <a href="{% url 'index' %}" class="logo"> PGA </a>
             <div class="menu">
                 <a href="#Noticias">Noticias</a>
@@ -30,53 +23,50 @@
                 <a href="#Actualizaciones">Actualizaciones</a>
                 <a href="{% url 'comunidad_list' %}">Comunidades</a>
                 <a href="#Contacto" class="contacto">Contacto</a>
- 
             </div>
-        <div class="menu2"> 
-            <a href="#"><i class="bx bxl-instagram-alt"></i></a>
-            <a href="#"><i class="bx bxl-discord-alt"></i></a>
-               <div class="bx bx-menu" id="menu-icon"></div>
-        </div>
+            <div class="menu2"> 
+                <a href="#"><i class="bx bxl-instagram-alt"></i></a>
+                <a href="#"><i class="bx bxl-discord-alt"></i></a>
+                <div class="bx bx-menu" id="menu-icon"></div>
+            </div>
         </header>
+
         <section class="hero" id="Noticias">   
             <div class="hero-text">   
-                <h1 id = "typed"> </h1>
+                <h1 id="typed"></h1>
                 <p>DESCUBRE NUEVOS TÍTULOS Y OFERTAS EN <br>TU PLATAFORMA FAVORITA</p>
                 <a href="{% url 'register' %}" class="btn">CREA TU CUENTA</a>
             </div>
         </section>
 
-     
-        <section class="columnas"id="Juegos/Demos">
+        <section class="columnas" id="Juegos/Demos">
             <div data-aos="zoom-in-down" class="col-content">
                 <div class="row">
                     <div class="row-img">
-                     
-                        <img src="img/img1.jpg" alt="Dying Light 2">
+                        <img src="{% static 'img/img1.jpg' %}" alt="Dying Light 2">
                     </div>
                     <h4>COMUNIDAD</h4>
                 </div>
           
-                <div class="row"id="Actualizaciones">
+                <div class="row" id="Actualizaciones">
                     <div class="row-img">
-                        <img src="img/img3.jpg" alt="Infamous Second Son">
+                        <img src="{% static 'img/img3.jpg' %}" alt="Infamous Second Son">
                     </div>
                     <h4>DISCORD</h4>
                 </div>
 
                 <div class="row">
                     <div class="row-img">
-                        <img src="img/img4.png" alt="Minecraft">
+                        <img src="{% static 'img/img4.png' %}" alt="Minecraft">
                     </div>
                     <h4>REDES</h4>
                 </div>
-
             </div>
         </section>
+
         <section class="ofertas">
             <div class="ofertas-img">
-                <!-- Imagen para la sección de ofertas/setup -->
-                <img src="img/img5.png" alt="Setup Gaming">
+                <img src="{% static 'img/img5.png' %}" alt="Setup Gaming">
             </div>
             <div class="ofertas-text">
                 <h5>Librería de Juegos</h5>
@@ -85,60 +75,52 @@
                 <a href="{% url 'comunidad_list' %}" class="btn">Explorar ahora</a>
             </div>
         </section>
-        <section>   <!-- Slider main container -->
-<div class="swiper">
-  <!-- Additional required wrapper -->
-  <div class="swiper-wrapper">
-    <!-- Slides -->
-    <div class="swiper-slide">
-        <article class="categoria-card">
-        <img class="cat-juegos" src="img/6.jpg" alt="Imagen de Videojuegos">
-        <div class="categoria-de-juegos"> 
-            <h3> Videojuegos</h3>
-            <p>Explora nuestra amplia selección de videojuegos para todas las plataformas. 
-                <br>Desde los últimos lanzamientos hasta clásicos atemporales, tenemos algo para cada jugador.</p>
-                <a href="#" class="btn">Ver más</a>
 
-        </div>
-        </article>
-    </div>
+        <section>
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <article class="categoria-card">
+                            <img class="cat-juegos" src="{% static 'img/6.jpg' %}" alt="Imagen de Videojuegos">
+                            <div class="categoria-de-juegos"> 
+                                <h3>Videojuegos</h3>
+                                <p>Explora nuestra amplia selección de videojuegos para todas las plataformas. 
+                                    <br>Desde los últimos lanzamientos hasta clásicos atemporales, tenemos algo para cada jugador.</p>
+                                <a href="#" class="btn">Ver más</a>
+                            </div>
+                        </article>
+                    </div>
 
+                    <div class="swiper-slide">
+                        <article class="categoria-card">
+                            <img class="cat-juegos" src="{% static 'img/7.jpg' %}" alt="Comunidad gamer con audífonos">
+                            <div class="categoria-de-juegos">
+                                <h3>Comunidad</h3>
+                                <p>Comparte tus partidas, descubre tips y conoce a otros jugadores.
+                                    <br>Únete a nuestro servidor de Discord y forma parte de la conversación.</p>
+                                <a href="{% url 'comunidad_list' %}" class="btn">Ver más</a>
+                            </div>
+                        </article>
+                    </div>
 
-    <div class="swiper-slide">
-        <article class="categoria-card">
-        <img class="cat-juegos" src="img/7.jpg" alt="Comunidad gamer con audífonos">
-        <div class="categoria-de-juegos">
-            <h3>Comunidad</h3>
-            <p>Comparte tus partidas, descubre tips y conoce a otros jugadores.
-                <br>Únete a nuestro servidor de Discord y forma parte de la conversación.</p>
-            <a href="{% url 'comunidad_list' %}" class="btn">Ver más</a>
-        </div>
-        </article>
-    </div>
-
-    <div class="swiper-slide">
-        <article class="categoria-card">
-        <img class="cat-juegos" src="img/img1.jpg" alt="Próximos lanzamientos">
-        <div class="categoria-de-juegos">
-            <h3>Próximos lanzamientos</h3>
-            <p>Entérate antes que nadie de los estrenos, demos disponibles y actualizaciones.
-                <br>Todo lo que viene para tus títulos favoritos, en un solo lugar.</p>
-            <a href="#" class="btn">Ver más</a>
-        </div>
-        </article>
-    </div>
-  </div>
-  <!-- If we need pagination -->
-  <div class="swiper-pagination"></div>
-
-  <!-- If we need navigation buttons -->
-  <div class="swiper-button-prev"></div>
-  <div class="swiper-button-next"></div>
-
-  <!-- If we need scrollbar -->
-  <div class="swiper-scrollbar"></div>
-</div>
-</section>
+                    <div class="swiper-slide">
+                        <article class="categoria-card">
+                            <img class="cat-juegos" src="{% static 'img/img1.jpg' %}" alt="Próximos lanzamientos">
+                            <div class="categoria-de-juegos">
+                                <h3>Próximos lanzamientos</h3>
+                                <p>Entérate antes que nadie de los estrenos, demos disponibles y actualizaciones.
+                                    <br>Todo lo que viene para tus títulos favoritos, en un solo lugar.</p>
+                                <a href="#" class="btn">Ver más</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-scrollbar"></div>
+            </div>
+        </section>
 
         <section class="contacto-seccion" id="Contacto">
             <div data-aos="fade-up" class="contacto-content">
@@ -177,13 +159,11 @@
             </div>
         </section>
 
+        <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+        <script src="{% static 'js/script.js' %}"></script>    
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+        <script>
+            AOS.init();
+        </script>
     </body>
-    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
-    
-    <script src="js/script.js"></script>    
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    
-    <script>
-  AOS.init();
-</script>
 </html>
